@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidature Clan Mahito</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06000a;
+  --white: #f4eef0;
+  --silver: #c8b0b5;
+  --silver2: #e8cdd2;
+  --accent: #8a3040;
+  --accent2: #c04055;
+  --accent3: #e05570;
+  --dark: rgba(200,100,110,0.06);
+  --border: rgba(200,100,110,0.1);
+  --border2: rgba(200,100,110,0.25);
+  --glow: rgba(192,64,85,0.35);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--white); font-family:'Cormorant Garamond',serif; overflow-x:hidden; cursor:none; }
+
+/* ─── CURSEUR CUSTOM ─── */
+#cursor {
+  width:10px; height:10px; border-radius:50%;
+  background:var(--accent2);
+  position:fixed; pointer-events:none; z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s, height 0.2s, opacity 0.2s;
+  box-shadow: 0 0 12px var(--glow), 0 0 28px rgba(192,64,85,0.2);
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  width:32px; height:32px; border-radius:50%;
+  border:1px solid rgba(192,64,85,0.4);
+  position:fixed; pointer-events:none; z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width 0.35s ease, height 0.35s ease, border-color 0.3s, top 0.08s, left 0.08s;
+}
+body:has(a:hover) #cursor, body:has(.hover-target:hover) #cursor { width:18px; height:18px; }
+body:has(a:hover) #cursor-ring, body:has(.hover-target:hover) #cursor-ring {
+  width:50px; height:50px; border-color:rgba(192,64,85,0.7);
+}
+
+#rune-canvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9998; }
+
+body::after {
+  content:''; position:fixed; inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.05) 2px,rgba(0,0,0,0.05) 4px);
+  pointer-events:none; z-index:9999;
+}
+
+/* ═══ LOADING ═══ */
+#loading {
+  position:fixed; inset:0; z-index:200;
+  background:#06000a;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:opacity 0.9s;
+}
+#loading.hide { opacity:0; pointer-events:none; }
+.load-eye-label { font-family:'Cinzel',serif; font-size:0.43rem; letter-spacing:6px; color:rgba(200,100,110,0.2); text-transform:uppercase; margin-bottom:2.5rem; }
+.load-box {
+  border:1px solid rgba(200,100,110,0.15); padding:3rem 3.5rem; text-align:center;
+  position:relative; max-width:480px; width:90%; background:rgba(200,100,110,0.01);
+}
+.load-box::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(192,64,85,0.5),transparent); }
+.load-glyph-anim { margin:0 auto 1.5rem; display:block; animation:glyphPulse 2.8s ease-in-out infinite; }
+@keyframes glyphPulse { 0%,100%{transform:scale(1) rotate(0deg); opacity:0.7} 50%{transform:scale(1.05) rotate(3deg); opacity:1} }
+.load-title { font-family:'Cinzel',serif; font-size:clamp(0.65rem,2vw,0.9rem); letter-spacing:5px; color:var(--silver2); text-transform:uppercase; margin-bottom:0.4rem; }
+.load-sub { font-family:'Cormorant Garamond',serif; font-size:0.9rem; color:rgba(200,100,110,0.3); font-style:italic; margin-bottom:2rem; letter-spacing:2px; }
+.load-bar-wrap { width:100%; height:1px; background:rgba(200,100,110,0.08); margin-bottom:0.7rem; overflow:hidden; }
+.load-bar { height:100%; background:linear-gradient(90deg,transparent,var(--accent2),transparent); width:0%; transition:width 0.1s; }
+.load-percent { font-family:'Cinzel',serif; font-size:0.48rem; letter-spacing:3px; color:rgba(200,100,110,0.3); margin-bottom:2rem; }
+.load-lines { text-align:left; width:100%; margin-bottom:2rem; }
+.load-line { font-family:'Cinzel',serif; font-size:0.4rem; letter-spacing:2px; color:rgba(200,100,110,0.25); line-height:2; opacity:0; transition:opacity 0.3s; }
+.load-line.show { opacity:1; }
+.load-line .ok { color:rgba(160,100,80,0.6); }
+.load-line .dot { animation:blink 0.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.load-btn {
+  padding:0.7rem 2.5rem; background:transparent;
+  border:1px solid rgba(200,100,110,0.22); color:var(--accent2);
+  font-family:'Cinzel',serif; font-size:0.52rem; letter-spacing:4px;
+  text-transform:uppercase; cursor:none; transition:all 0.3s;
+  opacity:0; pointer-events:none;
+}
+.load-btn.ready { opacity:1; pointer-events:all; }
+.load-btn:hover { background:rgba(200,100,110,0.06); border-color:rgba(200,100,110,0.5); box-shadow:0 0 20px rgba(192,64,85,0.1); }
+
+#main-content { display:none; }
+#main-content.show { display:block; }
+
+/* ═══ NAV ═══ */
+nav {
+  position:fixed; top:0; width:100%; z-index:100;
+  background:linear-gradient(180deg,rgba(6,0,10,0.97) 0%,transparent 100%);
+  padding:0.5rem 2.5rem 1rem;
+  border-bottom:1px solid rgba(200,100,110,0.07);
+  backdrop-filter: blur(4px);
+}
+.by-line { font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:4px; color:rgba(200,100,110,0.3); margin-bottom:0.3rem; }
+.by-line span { color:var(--accent2); text-shadow:0 0 10px rgba(192,64,85,0.3); }
+.nav-inner { display:flex; justify-content:space-between; align-items:center; }
+.nav-logo { font-family:'Cinzel Decorative',cursive; font-size:0.9rem; color:var(--accent2); text-shadow:0 0 15px rgba(192,64,85,0.25); letter-spacing:3px; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color:rgba(200,100,110,0.35); text-decoration:none; font-family:'Cinzel',serif;
+  font-size:0.55rem; letter-spacing:2px; text-transform:uppercase;
+  transition:color 0.3s, text-shadow 0.3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0;
+  height:1px; background:var(--accent2);
+  transform:scaleX(0); transition:transform 0.3s;
+  box-shadow:0 0 8px var(--glow);
+}
+.nav-links a:hover { color:var(--accent2); text-shadow:0 0 10px var(--glow); }
+.nav-links a:hover::after { transform:scaleX(1); }
+
+/* ═══ HERO ═══ */
+#hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  text-align:center; padding:8rem 2rem 4rem; z-index:2;
+}
+#hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(120,20,35,0.09) 0%, transparent 70%),
+              radial-gradient(ellipse 100% 40% at 50% 100%, rgba(80,10,20,0.14) 0%, transparent 60%);
+  z-index:-1;
+}
+.hero-by { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:5px; color:rgba(200,100,110,0.4); margin-bottom:0.6rem; opacity:0; animation:fadeUp 0.8s 0.35s forwards; }
+.hero-by span { color:var(--accent2); text-shadow:0 0 12px rgba(192,64,85,0.3); }
+.hero-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(2.2rem,7vw,6.5rem); font-weight:900; line-height:0.95; opacity:0; animation:fadeUp 1s 0.5s forwards; }
+.hero-title .first { color:var(--white); }
+.hero-title .last { color:var(--accent2); text-shadow:0 0 30px rgba(192,64,85,0.35), 0 0 60px rgba(138,48,64,0.2); }
+.hero-sub { font-family:'Cinzel',serif; font-size:clamp(0.55rem,1.4vw,0.8rem); letter-spacing:6px; color:rgba(200,100,110,0.3); text-transform:uppercase; margin-top:1.5rem; opacity:0; animation:fadeUp 1s 0.9s forwards; }
+.hero-divider { width:160px; height:1px; background:linear-gradient(90deg,transparent,var(--accent2),transparent); margin:2rem auto; opacity:0; animation:fadeIn 1s 1.2s forwards; box-shadow:0 0 10px rgba(192,64,85,0.2); }
+.hero-tag-box {
+  display:inline-block; border:1px solid rgba(200,100,110,0.2); padding:0.5rem 2rem;
+  font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:4px; color:var(--accent2);
+  opacity:0; animation:fadeUp 1s 1.4s forwards; background:rgba(200,100,110,0.03);
+  transition:background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.hero-tag-box:hover { background:rgba(200,100,110,0.07); border-color:rgba(200,100,110,0.4); box-shadow:0 0 20px rgba(192,64,85,0.1), inset 0 0 20px rgba(192,64,85,0.03); }
+
+/* ═══ SECTIONS ═══ */
+.section-wrap { position:relative; z-index:2; padding:6rem 2rem; max-width:950px; margin:0 auto; }
+.section-header { text-align:center; margin-bottom:3.5rem; }
+.section-label { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:6px; color:var(--accent); text-transform:uppercase; margin-bottom:0.7rem; display:block; }
+.section-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(1.4rem,3.2vw,2.4rem); color:var(--white); }
+.section-title span { color:var(--accent2); text-shadow:0 0 15px rgba(192,64,85,0.2); }
+.section-line { width:55px; height:1px; background:var(--accent); margin:1.2rem auto; box-shadow:0 0 8px rgba(138,48,64,0.4); }
+
+/* ═══ IDENTITY CARD ═══ */
+.identity-card {
+  background:linear-gradient(135deg,rgba(12,4,8,0.97),rgba(8,2,5,0.98));
+  border:1px solid rgba(200,100,110,0.15); padding:3rem; position:relative; overflow:hidden;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.identity-card:hover {
+  border-color:rgba(200,100,110,0.3);
+  box-shadow:0 0 40px rgba(192,64,85,0.06), 0 0 80px rgba(192,64,85,0.03);
+}
+.identity-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--accent2),transparent); box-shadow:0 0 10px rgba(192,64,85,0.1); }
+.identity-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2rem; }
+@media(max-width:600px){ .identity-grid{grid-template-columns:1fr 1fr;} }
+.id-item {
+  text-align:center; padding:1.2rem 1rem; border:1px solid rgba(200,100,110,0.07);
+  background:rgba(200,100,110,0.02); position:relative; overflow:hidden;
+  transition:border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.id-item::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(192,64,85,0.05) 0%, transparent 70%);
+  opacity:0; transition:opacity 0.3s;
+}
+.id-item:hover { border-color:rgba(200,100,110,0.22); background:rgba(200,100,110,0.04); transform:translateY(-2px); }
+.id-item:hover::before { opacity:1; }
+.id-label { font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:3px; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:0.4rem; transition:color 0.3s; }
+.id-item:hover .id-label { color:var(--accent3); }
+.id-value { font-size:1.05rem; color:var(--white); transition:text-shadow 0.3s; }
+.id-item:hover .id-value { text-shadow:0 0 10px rgba(244,238,240,0.2); }
+.clan-banner {
+  text-align:center; padding:1.2rem; background:rgba(200,100,110,0.04);
+  border:1px solid rgba(200,100,110,0.1); margin-top:1.5rem;
+  transition:background 0.3s, border-color 0.3s;
+}
+.clan-banner:hover { background:rgba(200,100,110,0.07); border-color:rgba(200,100,110,0.2); }
+.clan-banner p { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:4px; color:var(--accent2); text-transform:uppercase; }
+
+/* ═══ LORE ═══ */
+.lore-block {
+  background:rgba(8,2,5,0.92); border:1px solid rgba(200,100,110,0.1);
+  padding:3rem; position:relative;
+  transition:border-color 0.4s, box-shadow 0.4s;
+}
+.lore-block:hover {
+  border-color:rgba(200,100,110,0.22);
+  box-shadow:0 0 50px rgba(192,64,85,0.05);
+}
+.lore-block::before { content:'◈'; font-size:5rem; color:rgba(200,100,110,0.04); position:absolute; top:-0.5rem; left:1.5rem; line-height:1; }
+.lore-chapter { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:5px; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:2rem; }
+.lore-text { font-size:1.1rem; line-height:2; color:rgba(220,160,165,0.62); }
+.lore-text p { margin-bottom:1.4rem; }
+.lore-text p:last-child { margin-bottom:0; }
+.lore-hl { color:var(--accent2); font-style:italic; }
+.lore-sep { display:flex; align-items:center; gap:1rem; margin:1.8rem 0; }
+.lore-sep::before { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(200,100,110,0.15)); }
+.lore-sep::after  { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(200,100,110,0.15),transparent); }
+.lore-sep span { color:var(--accent); font-size:0.9rem; }
+.lore-end {
+  margin-top:2.5rem; text-align:center; padding:1rem;
+  border:1px dashed rgba(200,100,110,0.12); background:rgba(200,100,110,0.02);
+  transition:background 0.3s, border-color 0.3s;
+}
+.lore-end:hover { background:rgba(200,100,110,0.05); border-color:rgba(200,100,110,0.25); }
+.lore-end p { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:5px; color:rgba(200,100,110,0.3); text-transform:uppercase; }
+
+/* ═══ OBJECTIFS ═══ */
+.obj-list { margin-top:2.5rem; }
+.obj-item {
+  display:flex; gap:1.8rem; align-items:flex-start; padding:1.8rem;
+  border-bottom:1px solid rgba(200,100,110,0.05);
+  transition:background 0.35s, border-left 0.35s, padding-left 0.35s, box-shadow 0.35s;
+  position:relative;
+}
+.obj-item::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:0;
+  background:linear-gradient(180deg, rgba(192,64,85,0.08) 0%, transparent 100%);
+  transition:width 0.4s;
+}
+.obj-item:hover { background:rgba(200,100,110,0.03); box-shadow:inset 3px 0 0 rgba(192,64,85,0.5); }
+.obj-item:hover::before { width:100%; }
+.obj-num {
+  font-family:'Cinzel Decorative',cursive; font-size:2.2rem;
+  color:rgba(200,100,110,0.1); min-width:50px; line-height:1; text-align:center;
+  transition:color 0.3s, text-shadow 0.3s;
+}
+.obj-item:hover .obj-num { color:rgba(200,100,110,0.3); text-shadow:0 0 15px rgba(192,64,85,0.2); }
+.obj-title {
+  font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:3px; color:var(--accent2);
+  text-transform:uppercase; margin-bottom:0.6rem; display:block;
+  transition:color 0.3s, text-shadow 0.3s;
+}
+.obj-item:hover .obj-title { color:var(--accent3); text-shadow:0 0 10px rgba(224,85,112,0.3); }
+.obj-desc { font-size:1rem; color:rgba(220,160,165,0.45); line-height:1.8; }
+
+/* ═══ CONSEIL CARD ═══ */
+.conseil-card {
+  background:linear-gradient(135deg, rgba(15,3,6,0.98), rgba(25,5,10,0.95));
+  border:1px solid rgba(192,64,85,0.2);
+  padding:2.5rem; position:relative; overflow:hidden; margin-top:1rem;
+  transition:border-color 0.4s, box-shadow 0.4s;
+}
+.conseil-card:hover {
+  border-color:rgba(192,64,85,0.38);
+  box-shadow:0 0 40px rgba(192,64,85,0.08);
+}
+.conseil-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent2),var(--accent3),var(--accent2),transparent);
+  box-shadow:0 0 15px rgba(192,64,85,0.3);
+}
+.conseil-card::after {
+  content:'⚖'; position:absolute; bottom:-1rem; right:1.5rem;
+  font-size:6rem; color:rgba(192,64,85,0.04); line-height:1;
+  transition:color 0.5s;
+}
+.conseil-card:hover::after { color:rgba(192,64,85,0.07); }
+.conseil-tag { display:inline-block; font-family:'Cinzel',serif; font-size:0.45rem; letter-spacing:4px; color:var(--accent3); text-transform:uppercase; border:1px solid rgba(224,85,112,0.3); padding:0.3rem 0.8rem; margin-bottom:1.2rem; background:rgba(224,85,112,0.04); }
+.conseil-title { font-family:'Cinzel',serif; font-size:0.85rem; letter-spacing:3px; color:var(--white); text-transform:uppercase; margin-bottom:0.5rem; display:block; }
+.conseil-subtitle { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:rgba(220,160,165,0.4); margin-bottom:2rem; display:block; }
+.conseil-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.8rem; }
+@media(max-width:600px){ .conseil-grid{grid-template-columns:1fr;} }
+.conseil-block {
+  padding:1.2rem; border:1px solid rgba(200,100,110,0.1);
+  background:rgba(200,100,110,0.02);
+  transition:border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.conseil-block:hover { border-color:rgba(200,100,110,0.22); background:rgba(200,100,110,0.04); transform:translateY(-2px); }
+.conseil-block-label { font-family:'Cinzel',serif; font-size:0.48rem; letter-spacing:3px; color:var(--accent); text-transform:uppercase; display:block; margin-bottom:0.6rem; transition:color 0.3s; }
+.conseil-block:hover .conseil-block-label { color:var(--accent2); }
+.conseil-block-text { font-size:0.95rem; color:rgba(220,160,165,0.5); line-height:1.8; }
+.conseil-block-text strong { color:var(--accent2); font-style:italic; font-weight:400; }
+.conseil-footer {
+  margin-top:1.5rem; padding:1rem 1.5rem;
+  background:rgba(192,64,85,0.05); border:1px solid rgba(192,64,85,0.1);
+  border-left:2px solid var(--accent2);
+  transition:background 0.3s, border-left-color 0.3s;
+}
+.conseil-footer:hover { background:rgba(192,64,85,0.08); border-left-color:var(--accent3); }
+.conseil-footer p { font-size:0.95rem; color:rgba(220,160,165,0.45); line-height:1.9; font-style:italic; }
+
+/* ═══ XP ═══ */
+.xp-list { list-style:none; margin-top:1.5rem; }
+.xp-list li {
+  display:flex; align-items:center; gap:1.2rem; padding:1rem 1.2rem;
+  border-bottom:1px solid rgba(200,100,110,0.05);
+  font-size:1.05rem; color:rgba(220,160,165,0.55);
+  transition:background 0.3s, color 0.3s, padding-left 0.3s;
+  position:relative;
+}
+.xp-list li::before { content:'◈'; color:rgba(200,100,110,0.2); font-size:0.6rem; flex-shrink:0; transition:color 0.3s; }
+.xp-list li::after {
+  content:''; position:absolute; left:0; bottom:0; top:0; width:0;
+  background:linear-gradient(90deg, rgba(192,64,85,0.06), transparent);
+  transition:width 0.35s;
+}
+.xp-list li:hover { color:rgba(220,160,165,0.85); padding-left:2rem; }
+.xp-list li:hover::before { color:var(--accent2); }
+.xp-list li:hover::after { width:100%; }
+
+/* ═══ SERMENT ═══ */
+.sig-line { width:120px; height:1px; background:rgba(200,100,110,0.2); margin:0 auto 0.5rem; }
+.sig-name { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:4px; color:rgba(200,100,110,0.35); text-transform:uppercase; }
+
+/* ═══ FOOTER ═══ */
+footer { position:relative; z-index:2; text-align:center; padding:4rem 2rem; border-top:1px solid rgba(200,100,110,0.06); }
+.footer-logo { font-family:'Cinzel Decorative',cursive; font-size:1.4rem; color:rgba(200,100,110,0.15); letter-spacing:4px; transition:color 0.5s; }
+.footer-logo:hover { color:rgba(200,100,110,0.35); }
+.footer-sub { font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:4px; color:rgba(200,100,110,0.1); text-transform:uppercase; margin-top:0.5rem; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.9s,transform 0.9s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@media(max-width:600px){ .nav-links{display:none;} }
+
+/* ─── TOOLTIP HOVER ─── */
+[data-tip] { position:relative; }
+[data-tip]::after {
+  content:attr(data-tip);
+  position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%) translateY(4px);
+  background:rgba(12,4,8,0.95); border:1px solid rgba(200,100,110,0.2);
+  color:var(--silver2); font-family:'Cinzel',serif; font-size:0.4rem; letter-spacing:2px;
+  padding:0.35rem 0.8rem; white-space:nowrap; pointer-events:none;
+  opacity:0; transition:opacity 0.25s, transform 0.25s; z-index:50;
+}
+[data-tip]:hover::after { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ─── GLOW SCAN LINE ─── */
+.section-wrap::before {
+  content:''; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg, transparent 0%, rgba(192,64,85,0.15) 50%, transparent 100%);
+  animation:scanline 8s linear infinite;
+  pointer-events:none; z-index:0;
+}
+@keyframes scanline {
+  0% { transform:translateY(0); opacity:0; }
+  10% { opacity:1; }
+  90% { opacity:1; }
+  100% { transform:translateY(100vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="rune-canvas"></canvas>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-eye-label">◈ &nbsp; Archives Famille Mahito · ATG Jujutsu Kaizen &nbsp; ◈</div>
+  <div class="load-box">
+    <svg class="load-glyph-anim" width="100" height="80" viewBox="0 0 100 80" fill="none">
+      <circle cx="50" cy="40" r="34" stroke="rgba(200,100,110,0.22)" stroke-width="0.8"/>
+      <circle cx="50" cy="40" r="22" stroke="rgba(200,100,110,0.12)" stroke-width="0.5"/>
+      <ellipse cx="50" cy="40" rx="14" ry="8" stroke="rgba(192,64,85,0.35)" stroke-width="0.8" fill="none"/>
+      <circle cx="50" cy="40" r="3.5" fill="rgba(192,64,85,0.6)"/>
+      <line x1="50" y1="6" x2="50" y2="20" stroke="rgba(192,64,85,0.5)" stroke-width="1.2"/>
+      <line x1="50" y1="60" x2="50" y2="74" stroke="rgba(200,100,110,0.2)" stroke-width="0.6"/>
+      <line x1="16" y1="40" x2="27" y2="40" stroke="rgba(200,100,110,0.2)" stroke-width="0.6"/>
+      <line x1="73" y1="40" x2="84" y2="40" stroke="rgba(200,100,110,0.2)" stroke-width="0.6"/>
+      <circle cx="50" cy="7" r="1.2" fill="rgba(192,64,85,0.4)"/>
+      <circle cx="84" cy="40" r="1.2" fill="rgba(200,100,110,0.2)"/>
+      <circle cx="16" cy="40" r="1.2" fill="rgba(200,100,110,0.2)"/>
+      <circle cx="50" cy="73" r="1.2" fill="rgba(200,100,110,0.2)"/>
+    </svg>
+    <div class="load-title">Archive Dossier de Candidature</div>
+    <div class="load-sub">Famille Mahito · Sculpteurs d'Âme Dévoyée</div>
+    <div class="load-bar-wrap"><div class="load-bar" id="loadBar"></div></div>
+    <div class="load-percent" id="loadPercent">0%</div>
+    <div class="load-lines">
+      <div class="load-line" id="ll1">› Connexion au Palais des Échos<span class="dot">...</span></div>
+      <div class="load-line" id="ll2">› Vérification de la résonance d'âme <span class="ok">[ OK ]</span></div>
+      <div class="load-line" id="ll3">› Chargement du dossier de candidature<span class="dot">...</span></div>
+      <div class="load-line" id="ll4">› Analyse de l'altération absolue <span class="ok">[ OK ]</span></div>
+      <div class="load-line" id="ll5">› Fragment d'âme détecté<span class="dot">...</span></div>
+      <div class="load-line" id="ll6">› Accès autorisé <span class="ok">[ OK ]</span></div>
+    </div>
+    <button class="load-btn" id="loadBtn" onclick="enterSite()">◈ &nbsp; Accéder au Dossier &nbsp; ◈</button>
+  </div>
+</div>
+
+<div id="main-content">
+
+<!-- NAV -->
+<nav>
+  <div class="by-line">Dossier officiel &mdash; <span>Famille Mahito</span></div>
+  <div class="nav-inner">
+    <div class="nav-logo">◈ Mahito</div>
+    <ul class="nav-links">
+      <li><a href="#identite">Identité</a></li>
+      <li><a href="#physique">Apparence</a></li>
+      <li><a href="#caractere">Caractère</a></li>
+      <li><a href="#defauts">Défauts</a></li>
+      <li><a href="#motivation">Motivations</a></li>
+      <li><a href="#objectifs">Objectifs</a></li>
+      <li><a href="#xp">Expériences</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-by">L'Ère du <span>Vide</span></div>
+  <h1 class="hero-title">
+    <span class="first">Clan</span><br>
+    <span class="last">Mahito</span>
+  </h1>
+  <p class="hero-sub">Candidature Officielle · Membre de la Famille</p>
+  <div class="hero-divider"></div>
+  <div class="hero-tag-box hover-target">◈ &nbsp; Candidature Membre de la Famille &nbsp; ◈</div>
+</section>
+
+<!-- IDENTITÉ -->
+<section id="identite" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Dossier</span>
+    <h2 class="section-title">Fiche d'<span>Identité</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="identity-card reveal">
+    <div class="identity-grid" style="grid-template-columns:repeat(2,1fr); max-width:500px; margin-left:auto; margin-right:auto;">
+      <div class="id-item hover-target" data-tip="Pseudo Discord">
+        <span class="id-label">Pseudo Discord</span>
+        <span class="id-value">Manatsu</span>
+      </div>
+      <div class="id-item hover-target" data-tip="Personnage joué">
+        <span class="id-label">Personnage</span>
+        <span class="id-value" style="color:var(--accent2);">Koa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPTION PHYSIQUE -->
+<section id="physique" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Apparence</span>
+    <h2 class="section-title">Description <span>Physique</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="lore-block reveal">
+    <span class="lore-chapter">◈ Apparence Générale</span>
+    <div class="lore-text">
+      <p>Koa a une peau blanche, les cheveux noirs, les yeux verts. Il fait 1m85 et environ 80 kg. Le corps de Koa est assez athlétique musclé, mais pas excessivement.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>Cette apparence n'est qu'un masque. Comme tous les Mahito, sa véritable nature est faite de fragments de conscience et de chair malléable. Koa peut remodeler son corps à volonté guérison, transformation, adaptation mais il garde presque toujours cette enveloppe humaine, par préférence et par stratégie : un visage qu'on reconnaît inspire confiance, un visage qu'on n'oublie pas inspire la dette.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARACTÈRE -->
+<section id="caractere" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Psychologie</span>
+    <h2 class="section-title">Le <span>Caractère</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="lore-block reveal">
+    <span class="lore-chapter">◈ Ce qu'il est vraiment</span>
+    <div class="lore-text">
+      <p>◈ Koa est froid. avec les gens qu'il ne lui serve a rien . Il parle d'une voix calme, il ne hausse jamais le ton mais quand c'est quelqu'un d'utile il devient sympathique et respectueux.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>◈ Au fond, Koa se croit supérieur, c'est pas de l'arrogance pour lui c'est évidant pour lui les gens normaux ne méritent pas de décider. Il voit sa comme de la logique mais il préfère refouler ce complexe car s'il se dit qu'il se pense supérieur il sait très bien que les gens le verrais comme un fou</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>◈ Il a un complexe de dieu, ce que veut Koa c'est être vénéré, vu comme un dieu, comme le sauveur, le gardien des Fléaux. Il veut que les gens dépendent de lui, qu'ils aient des dettes à son égard, qu'ils ne puissent que l'admirer. Être indispensable, intouchable, irremplaçable. c'est ce qu'il veut</p>
+    </div>
+  </div>
+</section>
+
+<!-- DÉFAUTS -->
+<section id="defauts" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Failles</span>
+    <h2 class="section-title">Les <span>Défauts</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="lore-block reveal">
+    <span class="lore-chapter">◈ Le revers du complexe de dieu</span>
+    <div class="lore-text">
+      <p>◈ Koa ne ressent jamais vraiment le danger. Il a tellement intégré l'idée qu'il est destiné à dominer que l'idée même de mourir lui semble abstraite, lointaine, réservée aux autres. Un jour, cette certitude le mènera à sa perte, il marchera droit dans un piège les yeux ouverts, convaincu jusqu'au bout qu'il en sortira.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>◈ Si un haut-gradé lui propose un combat à mort, Koa ne reculera jamais. Pas par courage, par orgueil. Il ne peut pas imaginer perdre, donc il ne se prépare jamais vraiment à l'éventualité. Il acceptera, convaincu de gagner, et il peut très bien mourir pour ça.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>◈ Les gens qu'il juge inutiles n'existent tout simplement pas pour lui. Il ne les voit pas, ne les entend pas, et si jamais ils osent s'adresser à lui, il les regarde comme on regarde un obstacle dans la rue qu'on contourne sans y penser. Cette façon de traiter les gens peut l'isoler sans qu'il s'en rende compte, et lui fermer des portes qu'il n'a même pas remarqué.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>◈ Koa ne supporte pas qu'on lui manque de respect. Même un haut-gradé. L'affront restera gravé, et il trouvera toujours un moyen de le faire payer, au bon moment, de la bonne façon. La seule exception : si la personne ne lui sert à rien, il l'ignore tout simplement, parce qu'elle ne mérite pas son attention. (Des exceptions existeront bien sûr en RP pour ne pas rendre les interactions impossibles.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIVATION -->
+<section id="motivation" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Motivations</span>
+    <h2 class="section-title"><span>Motivation</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="lore-block reveal" style="margin-top:2.5rem;">
+    <div class="lore-text">
+      <p>Si je veux jouer dans la Famille Mahito, c'est parce que c'est un rp où il faut être vraiment incarné dans son personnage car, d'après ce que m'a dit Slayde, chaque Mahito aura une émotion bien distincte donc ça offre vraiment une liberté sur ce que le personnage peut ressentir.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>Ensuite, la possibilité narrative et active du clan Mahito est pratiquement infinie. Le fait de pouvoir modeler n'importe quel corps est juste incroyable.</p>
+      <div class="lore-sep"><span>◈</span></div>
+      <p>Ce qui me donne vraiment envie, c'est le côté stratégique pas juste se battre  mais  créer des relations, gagner la confiance des gens, et ensuite les trahir au bon moment. Faire des pactes qui arrangent Koa plus que l'autre personne. Éliminer ceux qui deviennent un problème. C'est ce type de rp qui me motive vraiment. Le fait que c'est un rp surtout naratif donc relation etc sa me donne vraiment envie de jouer</p>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIFS -->
+<section id="objectifs" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Objectifs</span>
+    <h2 class="section-title">Ce que j'apporte <span>à la Famille</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- CATÉGORIE 1 : Objectifs Perso -->
+  <div class="reveal" style="margin-bottom:0.5rem;">
+    <span style="font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:5px; color:var(--accent2); text-transform:uppercase; display:block; margin-bottom:1rem; padding-bottom:0.6rem; border-bottom:1px solid rgba(200,100,110,0.12);">◈ Objectifs Personnels</span>
+  </div>
+
+  <div class="obj-list" style="margin-bottom:4rem;">
+    <div class="obj-item reveal hover-target">
+      <div class="obj-num">01</div>
+      <div>
+        <span class="obj-title">Court terme S'intégrer et apprendre</span>
+        <p class="obj-desc">Maîtriser les codes de la Famille Mahito, comprendre son fonctionnement interne et commencer à tisser des liens avec les autres Éclats et Reflets. Participer aux premières confrontations pour établir ma réputation et démontrer l'utilité d'une approche analytique face aux exorcistes.</p>
+      </div>
+    </div>
+    <div class="obj-item reveal hover-target">
+      <div class="obj-num">02</div>
+      <div>
+        <span class="obj-title">Moyen terme Devenir un pilier intellectuel</span>
+        <p class="obj-desc">Contribuer activement à l'archivage et à la documentation des exorcistes rencontrés en RP, de leurs techniques et de leurs failles. Développer des stratégies d'altération adaptées aux menaces de rang supérieur et les partager avec la Famille. Servir d'intermédiaire entre le Noyau et les Éclats lors des décisions importantes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATÉGORIE 2 : Objectifs RP -->
+  <div class="reveal" style="margin-bottom:0.5rem;">
+    <span style="font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:5px; color:var(--accent2); text-transform:uppercase; display:block; margin-bottom:1rem; padding-bottom:0.6rem; border-bottom:1px solid rgba(200,100,110,0.12);">◈ Objectifs RP Au service d'un seul but</span>
+  </div>
+
+  <!-- Objectif final -->
+  <div class="obj-item reveal hover-target" style="background:rgba(192,64,85,0.03); border:1px solid rgba(192,64,85,0.12); margin-bottom:1.5rem;">
+    <div class="obj-num" style="color:rgba(192,64,85,0.3);">∞</div>
+    <div>
+      <span class="obj-title" style="color:var(--white);">Objectif Final Être vénéré comme un dieu</span>
+      <p class="obj-desc">Tout ce que Koa fait a une seule direction. Pas la gloire, pas la reconnaissance la dévotion. Il veut que les gens n'aient pas le choix de l'admirer, de lui obéir, de dépendre de lui. Pour y arriver il a besoin de contrôle, d'informations, de ressources et de loyautés achetées. Chaque objectif en dessous sert ça, directement ou indirectement.</p>
+    </div>
+  </div>
+
+  <div class="obj-list">
+
+    <!-- RP OBJ 1 : Infiltration -->
+    <div class="obj-item reveal hover-target">
+      <div class="obj-num">01</div>
+      <div>
+        <span class="obj-title">◈ Infiltrer les clans d'exorcistes</span>
+        <p class="obj-desc" style="margin-bottom:0.8rem;">L'idée c'est que des Mahito prennent l'apparence de membres de clans d'exorcistes Kamo, Gojo, peu importe. Ça génère directement du RP de trahison, de double identité, de tension entre clans.</p>
+        <p class="obj-desc" style="margin-bottom:0.8rem;"><span style="color:var(--accent2);">Comment</span> En remodelant son corps ou en altérant l'âme d'un humain capturé, Koa peut produire une copie crédible d'un exorciste existant et vivre comme un vrai membre du clan cible.</p>
+        <p class="obj-desc"><span style="color:var(--accent2);">Pourquoi</span> Koa a besoin d'informations sur ce qui se passe dans les clans ennemis. Si en plus il peut influencer leurs décisions de l'intérieur, encore mieux. Tout ça sert son objectif final.</p>
+      </div>
+    </div>
+
+    <div class="obj-item reveal hover-target">
+      <div class="obj-num">02</div>
+      <div>
+        <span class="obj-title">◈ Créer des reliques de réincarnation</span>
+        <p class="obj-desc" style="margin-bottom:0.8rem;">Koa veut fabriquer des objets capables de ramener quelqu'un à la vie. Des reliques uniques, façonnées à partir d'une altération d'âme profonde, que personne d'autre ne peut produire. Chaque relique est liée à une seule personne, elle ne fonctionne que pour elle.</p>
+        <p class="obj-desc"><span style="color:var(--accent2);">Pourquoi</span> Ramener quelqu'un d'entre les morts, c'est le genre de service qui crée une dette qu'on ne peut pas rembourser. Tu reviens à la vie parce que Koa l'a décidé. C'est la base de tout ce qu'il veut construire ensuite.</p>
+      </div>
+    </div>
+
+    <!-- RP OBJ 3 : Contrôle de la Base des Fléaux -->
+    <div class="obj-item reveal hover-target">
+      <div class="obj-num">03</div>
+      <div>
+        <span class="obj-title">◈ Mettre la main sur la Base des Fléaux</span>
+        <p class="obj-desc" style="margin-bottom:0.8rem;">Dès qu'il arrive, Koa commence à rendre des services à un maximum de personnes. Aider quelqu'un, lui sauver la mise, le réincarner s'il le faut peu importe. L'important c'est que ces gens lui doivent quelque chose. Et quand il réincarne quelqu'un, il y a un pacte : tu reviens à la vie, tu me dois fidélité.</p>
+        <p class="obj-desc" style="margin-bottom:0.8rem;"><span style="color:var(--accent2);">Quand</span> Ça commence immédiatement, dès l'intégration. Chaque Fléau qu'il rencontre est une opportunité.</p>
+        <p class="obj-desc"><span style="color:var(--accent2);">Pourquoi</span> Koa est convaincu que seuls les Mahito devraient diriger la Base des Fléaux. Donc il fait en sorte que ça arrive, progressivement, sans que personne ne s'en rende compte avant que ce soit trop tard.</p>
+      </div>
+    </div>
+
+    <!-- RP OBJ 4 : Le Conseil des Échos -->
+    <div class="obj-item reveal hover-target" style="border-bottom:none; padding-bottom:0;">
+      <div class="obj-num">04</div>
+      <div style="width:100%;">
+        <span class="obj-title">◈ Fonder le Conseil des Échos</span>
+        <p class="obj-desc" style="margin-bottom:1.5rem;">Une fois influent au sein de la Base des Fléaux et ses Mahito infiltrés dans les rangs adverses, Koa met en place une instance diplomatique inédite une salle où des représentants de familles de Fléaux et des exorcistes siègent ensemble. En apparence, un espace de paix et de coexistence. En réalité, la scène où Koa tire les ficelles. Son calcul est simple : un Conseil reconnu par les deux camps fait des Fléaux une faction légitime et une faction légitime, ça se négocie. Ça s'écoute. Ça dirige.</p>
+
+        <div class="conseil-card reveal hover-target">
+          <span class="conseil-tag">◈ Projet à développer en RP</span>
+          <span class="conseil-title">Le Conseil des Échos</span>
+          <span class="conseil-subtitle">« Gardien des Fléaux » ou comment contrôler ce que tout le monde croit libre</span>
+
+          <div class="conseil-grid">
+            <div class="conseil-block hover-target">
+              <span class="conseil-block-label">🏛 Ce qu'est le Conseil</span>
+              <p class="conseil-block-text">Une assemblée réunissant des représentants de familles de Fléaux <strong>et</strong> des exorcistes. Un lieu neutre en apparence pour discuter des affaires qui concernent les deux camps. Litiges, alliances, captures, règles communes. Le genre d'endroit où l'on pense que les décisions sont collectives.</p>
+            </div>
+            <div class="conseil-block hover-target">
+              <span class="conseil-block-label">⚡ Pourquoi les Fléaux y gagnent</span>
+              <p class="conseil-block-text">Siéger dans ce Conseil, c'est <strong>exister officiellement</strong>. Les Fléaux cessent d'être de simples cibles à éliminer ils deviennent une faction reconnue, avec une voix, des droits, une légitimité. Une puissance qu'aucune bataille n'aurait pu leur donner.</p>
+            </div>
+            <div class="conseil-block hover-target">
+              <span class="conseil-block-label">🎭 Ce qu'il est vraiment</span>
+              <p class="conseil-block-text">Avec des Mahito infiltrés dans les délégations adverses, <strong>Koa contrôle plusieurs voix</strong> autour de la table sans que personne ne le sache. Il oriente les débats, bloque ce qui le gêne, fait passer ce qui l'arrange tout en jouant au médiateur bienveillant.</p>
+            </div>
+            <div class="conseil-block hover-target">
+              <span class="conseil-block-label">⏳ Conditions de déclenchement</span>
+              <p class="conseil-block-text">Ce projet s'active <strong>dès que Koa a une position d'influence</strong> au sein de la Base des Fléaux et qu'au moins quelques Mahito ont réussi leur infiltration. La crédibilité du Conseil repose sur l'apparence d'indépendance des membres que personne ne doit remettre en question.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- XP -->
+<section id="xp" class="section-wrap">
+  <div class="section-header reveal">
+    <span class="section-label">Parcours</span>
+    <h2 class="section-title">Expériences <span>RP</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <ul class="xp-list reveal">
+    <li class="hover-target">Hyuga LDS</li>
+    <li class="hover-target">Kamei ATG JJK</li>
+    <li class="hover-target">Solve</li>
+    <li class="hover-target">FSC</li>
+    <li class="hover-target">Yugen Demon Slayer &amp; Black Clover</li>
+    <li class="hover-target">East Blue</li>
+    <li class="hover-target">Ryukai</li>
+    <li class="hover-target">SDA</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo hover-target">◈ MAHITO</div>
+  <p class="footer-sub">Candidature Officielle · Famille Mahito · Les Sculpteurs d'Âme Dévoyée</p>
+</footer>
+
+</div><!-- end main-content -->
+
+<script>
+// ─── CURSEUR ───
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ─── LOADING ───
+let pct=0;
+const bar=document.getElementById('loadBar');
+const pctEl=document.getElementById('loadPercent');
+const lines=['ll1','ll2','ll3','ll4','ll5','ll6'];
+const timings=[300,900,1500,2100,2700,3200];
+const pctTargets=[0,15,30,50,65,82,100];
+const pctTimes=[0,400,1000,1600,2200,2800,3400];
+pctTimes.forEach((time,i)=>{
+  setTimeout(()=>{
+    const target=pctTargets[i];
+    const iv=setInterval(()=>{ if(pct<target){pct++;bar.style.width=pct+'%';pctEl.textContent=pct+'%';}else clearInterval(iv); },18);
+  },time);
+});
+timings.forEach((t,i)=>setTimeout(()=>document.getElementById(lines[i]).classList.add('show'),t));
+setTimeout(()=>document.getElementById('loadBtn').classList.add('ready'),3700);
+function enterSite(){
+  document.getElementById('loading').classList.add('hide');
+  document.getElementById('main-content').classList.add('show');
+  setTimeout(()=>document.getElementById('loading').style.display='none',950);
+}
+
+// ─── CANVAS PARTICULES ───
+function rand(a,b){ return Math.random()*(b-a)+a; }
+const canvas=document.getElementById('rune-canvas');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+
+class Rune {
+  constructor(){ this.reset(); }
+  reset(){
+    this.x=rand(0,W); this.y=rand(-200,-20); this.baseX=this.x;
+    this.size=rand(8,22); this.speedY=rand(0.4,1.4); this.amp=rand(20,70);
+    this.freq=rand(0.005,0.011); this.phase=rand(0,Math.PI*2);
+    this.rot=rand(-0.3,0.3); this.rotSpd=rand(-0.006,0.006);
+    this.opacity=rand(0.15,0.5); this.life=rand(0.7,1);
+    this.decay=rand(0.0003,0.0009); this.t=0; this.form=Math.floor(rand(0,4));
+  }
+  update(){
+    this.t+=0.02; this.x=this.baseX+Math.sin(this.t*this.freq*60+this.phase)*this.amp;
+    this.y+=this.speedY; this.rot+=this.rotSpd; this.life-=this.decay;
+    if(this.y>H+50||this.life<=0) this.reset();
+  }
+  draw(){
+    const a=this.opacity*this.life;
+    ctx.save(); ctx.translate(this.x,this.y); ctx.rotate(this.rot);
+    ctx.strokeStyle=`rgba(192,64,85,${a})`; ctx.lineWidth=0.6;
+    if(this.form===0){
+      ctx.beginPath();ctx.arc(0,0,this.size/2,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,-this.size/2);ctx.lineTo(0,this.size/2);ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,this.size/6,0,Math.PI*2);ctx.fillStyle=`rgba(192,64,85,${a*0.4})`;ctx.fill();
+    } else if(this.form===1){
+      const h=this.size*0.866;
+      ctx.beginPath();ctx.moveTo(0,-this.size/2);ctx.lineTo(this.size/2,h/2);ctx.lineTo(-this.size/2,h/2);ctx.closePath();ctx.stroke();
+    } else if(this.form===2){
+      ctx.beginPath();ctx.moveTo(0,-this.size/2);ctx.lineTo(this.size/3,0);ctx.lineTo(0,this.size/2);ctx.lineTo(-this.size/3,0);ctx.closePath();ctx.stroke();
+    } else {
+      ctx.beginPath();ctx.moveTo(0,-this.size/2);ctx.lineTo(0,this.size/2);ctx.lineWidth=0.8;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-this.size/5,-this.size/6);ctx.lineTo(this.size/5,-this.size/6);ctx.lineWidth=0.4;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-this.size/5,this.size/6);ctx.lineTo(this.size/5,this.size/6);ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+
+class EnergyTrail {
+  constructor(){ this.reset(); }
+  reset(){
+    this.x=rand(0,W);this.y=rand(-100,-10);this.baseX=this.x;
+    this.speedY=rand(0.5,1.8);this.amp=rand(15,55);this.freq=rand(0.006,0.014);
+    this.phase=rand(0,Math.PI*2);this.len=rand(35,110);
+    this.opacity=rand(0.08,0.22);this.life=1;this.decay=rand(0.003,0.008);this.t=0;
+  }
+  update(){
+    this.t+=0.03;this.x=this.baseX+Math.sin(this.t*this.freq*50+this.phase)*this.amp;
+    this.y+=this.speedY;this.life-=this.decay;
+    if(this.y>H+150||this.life<=0) this.reset();
+  }
+  draw(){
+    ctx.beginPath();
+    for(let i=0;i<=this.len;i+=3){
+      const py=this.y-i;
+      const px=this.x+Math.sin((this.y-i)*this.freq+this.phase+this.t)*this.amp*0.3;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    const grad=ctx.createLinearGradient(this.x,this.y,this.x,this.y-this.len);
+    grad.addColorStop(0,`rgba(192,64,85,${this.opacity*this.life})`);
+    grad.addColorStop(1,'rgba(192,64,85,0)');
+    ctx.strokeStyle=grad;ctx.lineWidth=rand(0.3,1);ctx.lineCap='round';ctx.stroke();
+  }
+}
+
+class Particle{
+  constructor(){this.reset(true);}
+  reset(init){
+    this.x=rand(0,W);this.y=init?rand(0,H):-5;
+    this.s=rand(0.2,1.0);this.sy=rand(0.1,0.4);this.sx=rand(-0.08,0.08);
+    this.a=rand(0.03,0.12);this.life=1;this.decay=rand(0.0004,0.001);
+  }
+  update(){this.x+=this.sx;this.y+=this.sy;this.life-=this.decay;if(this.y>H+5||this.life<=0)this.reset(false);}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(192,64,85,${this.a*this.life})`;ctx.fill();}
+}
+
+const runes=Array.from({length:40},()=>new Rune());
+const trails=Array.from({length:25},()=>new EnergyTrail());
+const particles=Array.from({length:55},()=>new Particle());
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  trails.forEach(t=>{t.update();t.draw();});
+  runes.forEach(r=>{r.update();r.draw();});
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+animate();
+
+// SCROLL REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.08});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
